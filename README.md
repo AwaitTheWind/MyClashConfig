@@ -1,39 +1,88 @@
 # MyClashConfig
 
-Clash Verge / FlClash / Clash Meta 覆写脚本与 YAML 配置。
+自用的 Clash 覆写配置：替换订阅里的代理组、规则集和规则，节点、DNS 等其他设置仍然来自机场订阅。
+
+需要 **Mihomo（Clash Meta）内核**，原版 Clash 内核不支持其中的 `include-all`、`filter` 等写法。
 
 ## 文件说明
 
-- `MyConfig.js`：JavaScript 覆写脚本（用于 Clash Verge / FlClash 的 Script 覆写）
-- `MyConfig.yaml`：直接可用的 YAML 配置片段（proxy-groups + rule-providers + rules）
+| 文件 | 说明 |
+|------|------|
+| `MyConfig.js` | JavaScript 覆写脚本（推荐） |
+| `MyConfig.yaml` | 同样内容的 YAML 版，适合不支持脚本的场景 |
+
+两个文件生成的代理组、规则集和规则完全一致，改动时两边要同步。
+
+JS 脚本的 Raw 地址，用于链接导入：
+
+```text
+https://raw.githubusercontent.com/AwaitTheWind/MyClashConfig/main/MyConfig.js
+```
 
 ## 使用方法
 
-### JavaScript 脚本（推荐）
-1. 复制 `MyConfig.js` 内容到客户端的 **Script / JavaScript 覆写** 功能中。
-2. 启用覆写并重新加载配置。
+同一个客户端里只启用一种覆写方式，不要 JS 和 YAML 同时开。
 
-### YAML 片段
-可以把 `MyConfig.yaml` 的内容合并到你的完整 Clash 配置中（或使用 Merge 功能）。
+### FlClash
 
-> 注意：JS 脚本会**完全覆盖** `proxy-groups`、`rule-providers` 和 `rules` 字段。请确保订阅已提供基础节点（proxies）。
+1. 「工具 → 进阶配置 → 脚本」，点「通过URL导入」，填入上面的 Raw 地址。
+2. 「配置」页进入订阅详情，在「扩展脚本」里选中这个脚本。
+3. 更新：脚本列表里点「更新」，或在「资源」页打开自动更新，按「自动更新间隔」定时拉取。
+
+### Clash（Apple 原生客户端）
+
+- **iPhone / iPad / Mac**：配置详情的「配置覆写 → 覆写脚本」里添加，选择从链接导入。更新需要在脚本那一行手动点「更新」。
+- **Apple TV**：在当前 Profile 的「脚本（Script）」里填 Raw 地址，每次拉取配置时自动更新。
+- 不要把脚本地址当成订阅导入，会被拒绝。
+
+### Clash Verge Rev
+
+1. 「订阅」页顶部「全局扩展脚本」右键编辑，把 `MyConfig.js` 的内容整段粘贴进去，替换默认模板。
+2. 保存后刷新订阅。更新时需要重新粘贴。
+
+注意：
+
+- 单个订阅自己的扩展覆写、扩展脚本要留空，它们在全局脚本之后执行，会改掉结果。
+- 订阅里「编辑规则」「编辑代理组」的修改会被脚本整段替换；「编辑节点」不受影响。
+- 不建议用「全局扩展覆写（Merge）」加载 YAML 版：Merge 会把订阅自带的规则集合并保留下来，而不是整段替换。
 
 ## 代理组说明
 
-| 组名 | 用途 |
-|------|------|
-| 🚀 节点选择 | 总选择器 |
-| 💬 AI服务 | ChatGPT、Claude 等 |
-| 🐯 老虎证券 / 🐮 富途牛牛 | 证券相关 |
-| 📹 油管 / 🎥 奈飞 | 视频流媒体 |
-| 🎯 全球直连 | 国内网站、局域网 |
-| 🛑 广告拦截 | 广告拦截 |
-| 地区组 | 按地区自动分组 |
+| 代理组 | 用途 | 默认 |
+|------|------|------|
+| 🚀 节点选择 | 总出口，未命中任何规则的流量 | 香港节点 |
+| 💬 AI服务 | ChatGPT、Claude、Gemini 等海外 AI（不含香港节点） | 美国节点 |
+| 🐯 老虎证券 | 老虎证券 | 直连 |
+| 🐼 熊猫证券 | 熊猫证券（自建规则） | 直连 |
+| 🐮 富途牛牛 | 富途 / Moomoo | 直连 |
+| 📹 油管视频 | YouTube | 节点选择 |
+| 🎥 奈飞视频 | Netflix | 节点选择 |
+| 📺 哔哩哔哩 | B 站；看港澳台番剧时手动切到香港 / 台湾 | 全球直连 |
+| 🌏 国内媒体 | 国内视频、音乐平台 | 直连 |
+| 🌍 国外媒体 | 其他海外流媒体 | 节点选择 |
+| 📲 电报消息 | Telegram | 节点选择 |
+| 📢 谷歌服务 | Google | 节点选择 |
+| 🍎 苹果服务 | Apple | 直连 |
+| Ⓜ️ 微软服务 | Microsoft、OneDrive | 直连 |
+| 🎮 游戏平台 | 游戏平台 | 直连 |
+| 🎯 全球直连 | 国内网站 | 直连 |
+| 🛑 广告拦截 | 广告和应用内广告 | 拦截 |
+| 地区组 | 香港、美国、台湾、狮城、日本、韩国、其他，按节点名称自动归类 | — |
+| 🚀 手动切换 | 订阅里的全部节点 | — |
+
+局域网和本机地址（`192.168.x.x`、`10.x.x.x`、`.local` 等）在规则最前面直接走直连，不经过任何代理组。
+
+用 ChatGPT、Claude、Gemini 时，建议把「📢 谷歌服务」切到和「💬 AI服务」同一地区。Google 登录、人机验证和 Gemini 的部分页面资源走的是谷歌服务组，地区不一致容易出现「地区不支持」或反复验证。
 
 ## 规则来源
 
-- blackmatrix7/ios_rule_script
-- ACL4SSR/ACL4SSR
-- Loyalsoldier/clash-rules
-- proxyBug/tigertrade-moomoo-rules
-- VPSDance/ai-proxy-rules
+| 来源 | 用于 |
+|------|------|
+| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | YouTube、Netflix、Bilibili、国内外媒体、Telegram、Google、Apple、Microsoft、OneDrive、游戏 |
+| [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules) | 海外 AI（`global.yaml`，不含国内 AI） |
+| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | 国内域名直连 |
+| [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | 广告拦截 |
+| [proxyBug/tigertrade-moomoo-rules](https://github.com/proxyBug/tigertrade-moomoo-rules) | 老虎证券、富途 |
+| [AwaitTheWind/fafa-rules](https://github.com/AwaitTheWind/fafa-rules) | 熊猫证券（自建） |
+
+含 IP 规则的 blackmatrix7 规则集都使用 `_No_Resolve` 版本，避免匹配时提前做 DNS 解析。规则集每 24 小时自动更新，下载经过「🚀 节点选择」。
