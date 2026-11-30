@@ -37,6 +37,20 @@ proxy-groups:
       - "🌍 其他节点"
       - "🚀 手动切换"
 
+  - name: "🐼 熊猫证券"
+    type: select
+    proxies:
+      - "DIRECT"
+      - "🚀 节点选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇹🇼 台湾节点"
+      - "🇸🇬 狮城节点"
+      - "🇯🇵 日本节点"
+      - "🇰🇷 韩国节点"
+      - "🌍 其他节点"
+      - "🚀 手动切换"
+
   - name: "🐮 富途牛牛"
     type: select
     proxies:
@@ -247,6 +261,15 @@ rule-providers:
     url: "https://raw.githubusercontent.com/proxyBug/tigertrade-moomoo-rules/main/rule/Clash/TigerTrade.yaml"
     path: ./ruleset/TigerTrade.yaml
 
+  Panda:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    proxy: "🚀 节点选择"
+    url: "https://raw.githubusercontent.com/AwaitTheWind/fafa-rules/main/rules/clash.yaml"
+    path: ./ruleset/Panda.yaml
+
   Moomoo:
     type: http
     behavior: classical
@@ -396,6 +419,7 @@ rules:
   - RULE-SET,BanProgramAD,🛑 广告拦截
   - RULE-SET,AI,💬 AI服务
   - RULE-SET,TigerTrade,🐯 老虎证券
+  - RULE-SET,Panda,🐼 熊猫证券
   - RULE-SET,Moomoo,🐮 富途牛牛
   - RULE-SET,YouTube,📹 油管视频
   - RULE-SET,Netflix,🎥 奈飞视频

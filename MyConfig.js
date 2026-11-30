@@ -25,6 +25,7 @@ const proxyGroups = [
   select(SELECT, [...ALL_REGIONS, "DIRECT"]),
   select("💬 AI服务", [US, TW, SG, JP, KR, OTHER, MANUAL]),
   select("🐯 老虎证券", ["DIRECT", SELECT, ...ALL_REGIONS]),
+  select("🐼 熊猫证券", ["DIRECT", SELECT, ...ALL_REGIONS]),
   select("🐮 富途牛牛", ["DIRECT", SELECT, ...ALL_REGIONS]),
   select("📹 油管视频", [SELECT, ...ALL_REGIONS]),
   select("🎥 奈飞视频", [SELECT, ...ALL_REGIONS]),
@@ -73,6 +74,7 @@ const provider = (name, url, format = "yaml", behavior = "classical") => [
 const ruleProviders = Object.fromEntries([
   provider("AI", "https://cdn.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/clash/global.yaml"),
   provider("TigerTrade", `${TIGER}/TigerTrade.yaml`),
+  provider("Panda", "https://raw.githubusercontent.com/AwaitTheWind/fafa-rules/main/rules/clash.yaml"),
   provider("Moomoo", `${TIGER}/Moomoo.yaml`),
   provider("YouTube", `${BM}/YouTube/YouTube_No_Resolve.yaml`),
   provider("Netflix", `${BM}/Netflix/Netflix_Classical_No_Resolve.yaml`),
@@ -104,6 +106,7 @@ const rules = [
   "RULE-SET,BanProgramAD,🛑 广告拦截",
   "RULE-SET,AI,💬 AI服务",
   "RULE-SET,TigerTrade,🐯 老虎证券",
+  "RULE-SET,Panda,🐼 熊猫证券",
   "RULE-SET,Moomoo,🐮 富途牛牛",
   "RULE-SET,YouTube,📹 油管视频",
   "RULE-SET,Netflix,🎥 奈飞视频",
