@@ -53,20 +53,24 @@ https://raw.githubusercontent.com/AwaitTheWind/MyClashConfig/main/MyConfig.js
 | 🚀 节点选择 | 总出口，未命中任何规则的流量 | 香港节点 |
 | 🤖 AI服务 | ChatGPT、Claude、Gemini 等海外 AI（不含香港节点） | 美国节点 |
 | 💹 老虎熊猫 | 老虎证券 + 熊猫证券（自建规则） | 直连 |
-| 📹 油管视频 | YouTube | 节点选择 |
-| 🎬 奈飞视频 | Netflix | 节点选择 |
-| 📺 哔哩哔哩 | B 站；看港澳台番剧时手动切到香港 / 台湾 | 全球直连 |
+| 📹 油管视频 | YouTube | 香港节点 |
+| 🎬 奈飞视频 | Netflix | 香港节点 |
+| 📺 哔哩哔哩 | B 站；看港澳台番剧时手动切到香港 / 台湾 | 直连 |
 | 🌏 国内媒体 | 国内视频、音乐平台 | 直连 |
-| 🌍 国外媒体 | 其他海外流媒体 | 节点选择 |
-| 📲 电报消息 | Telegram | 节点选择 |
-| 🇬 谷歌服务 | Google | 节点选择 |
+| 🌍 国外媒体 | 其他海外流媒体 | 香港节点 |
+| 📲 电报消息 | Telegram | 香港节点 |
+| 🇬 谷歌服务 | Google | 香港节点 |
 | 🍎 苹果服务 | Apple | 直连 |
 | Ⓜ️ 微软服务 | Microsoft、OneDrive | 直连 |
 | 🎮 游戏平台 | 游戏平台 | 直连 |
 | 🎯 全球直连 | 国内网站 | 直连 |
 | 🛑 广告拦截 | 广告和应用内广告 | 拦截 |
-| 地区组 | 香港、美国、台湾、狮城、日本、韩国、其他，按节点名称自动归类 | — |
+| 地区组 | 香港、美国、台湾、狮城、日本、韩国、其他，按节点名称自动归类（`AUS`、`RUSSIA`、「平台」这类名字不会被误分到美国、台湾） | — |
 | 🌐 手动切换 | 订阅里的全部节点 | — |
+
+「剩余流量」「套餐到期」这类机场信息节点不会出现在地区组和手动切换里。
+
+除「🤖 AI服务」外，每个分流代理组都带有 `DIRECT` 选项；AI 不提供直连，避免误选后用国内 IP 访问导致账号风险。
 
 局域网和本机地址（`192.168.x.x`、`10.x.x.x`、`.local` 等）在规则最前面直接走直连，不经过任何代理组。
 
@@ -78,7 +82,7 @@ https://raw.githubusercontent.com/AwaitTheWind/MyClashConfig/main/MyConfig.js
 |------|------|
 | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | YouTube、Netflix、Bilibili、国内外媒体、Telegram、Google、Apple、Microsoft、OneDrive、游戏 |
 | [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules) | 海外 AI（`global.yaml`，不含国内 AI） |
-| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | 国内域名直连 |
+| [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | 国内域名直连（`cn.mrs`，二进制格式，加载快、省内存） |
 | [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | 广告拦截 |
 | [AwaitTheWind/tiger-rules](https://github.com/AwaitTheWind/tiger-rules) | 老虎证券（自建） |
 | [AwaitTheWind/fafa-rules](https://github.com/AwaitTheWind/fafa-rules) | 熊猫证券（自建） |

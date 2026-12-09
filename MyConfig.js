@@ -1,11 +1,18 @@
+// 字母缩写前后不能紧挨字母，避免 AUS、RUSSIA 被当成 US；「平台」不算台湾
+const L = "(?<![A-Za-z])";
+const R = "(?![A-Za-z])";
+
 const REGIONS = [
-  { name: "🇭🇰 香港节点", filter: "(🇭🇰|\\.hk|HK|香港|港)" },
-  { name: "🇺🇸 美国节点", filter: "(🇺🇸|\\.us|US|美国|美)" },
-  { name: "🇹🇼 台湾节点", filter: "(🇹🇼|\\.tw|TW|台湾|台)" },
-  { name: "🇸🇬 狮城节点", filter: "(🇸🇬|\\.sg|SG|新加坡|狮城|坡)" },
-  { name: "🇯🇵 日本节点", filter: "(🇯🇵|\\.jp|JP|日本|日)" },
-  { name: "🇰🇷 韩国节点", filter: "(🇰🇷|\\.kr|KR|韩国|韩)" },
+  { name: "🇭🇰 香港节点", filter: `(🇭🇰|\\.hk|${L}HK${R}|香港|港)` },
+  { name: "🇺🇸 美国节点", filter: `(🇺🇸|\\.us|${L}US${R}|美国|美)` },
+  { name: "🇹🇼 台湾节点", filter: `(🇹🇼|\\.tw|${L}TW${R}|台湾|(?<!平)台)` },
+  { name: "🇸🇬 狮城节点", filter: `(🇸🇬|\\.sg|${L}SG${R}|新加坡|狮城|坡)` },
+  { name: "🇯🇵 日本节点", filter: `(🇯🇵|\\.jp|${L}JP${R}|日本|日)` },
+  { name: "🇰🇷 韩国节点", filter: `(🇰🇷|\\.kr|${L}KR${R}|韩国|韩)` },
 ];
+
+// 机场塞进订阅的流量、到期提示等假节点
+const EXCLUDE = "(剩余|到期|流量|重置|官网|套餐|过期)";
 
 const HK = "🇭🇰 香港节点";
 const US = "🇺🇸 美国节点";
@@ -24,17 +31,17 @@ const select = (name, proxies) => ({ name, type: "select", proxies });
 const proxyGroups = [
   select(SELECT, [...ALL_REGIONS, "DIRECT"]),
   select("🤖 AI服务", [US, TW, SG, JP, KR, OTHER, MANUAL]),
-  select("💹 老虎熊猫", ["DIRECT", SELECT, ...ALL_REGIONS]),
-  select("📹 油管视频", [SELECT, ...ALL_REGIONS]),
-  select("🎬 奈飞视频", [SELECT, ...ALL_REGIONS]),
-  select("📺 哔哩哔哩", ["🎯 全球直连", HK, TW]),
+  select("💹 老虎熊猫", ["DIRECT", ...ALL_REGIONS]),
+  select("📹 油管视频", [...ALL_REGIONS, "DIRECT"]),
+  select("🎬 奈飞视频", [...ALL_REGIONS, "DIRECT"]),
+  select("📺 哔哩哔哩", ["DIRECT", HK, TW]),
   select("🌏 国内媒体", ["DIRECT", HK, TW, SG, JP, MANUAL]),
-  select("🌍 国外媒体", [SELECT, ...ALL_REGIONS, "DIRECT"]),
-  select("📲 电报消息", [SELECT, ...ALL_REGIONS]),
-  select("🇬 谷歌服务", [SELECT, ...ALL_REGIONS]),
-  select("🍎 苹果服务", ["DIRECT", SELECT, ...ALL_REGIONS]),
-  select("Ⓜ️ 微软服务", ["DIRECT", SELECT, ...ALL_REGIONS]),
-  select("🎮 游戏平台", ["DIRECT", SELECT, ...ALL_REGIONS]),
+  select("🌍 国外媒体", [...ALL_REGIONS, "DIRECT"]),
+  select("📲 电报消息", [...ALL_REGIONS, "DIRECT"]),
+  select("🇬 谷歌服务", [...ALL_REGIONS, "DIRECT"]),
+  select("🍎 苹果服务", ["DIRECT", ...ALL_REGIONS]),
+  select("Ⓜ️ 微软服务", ["DIRECT", ...ALL_REGIONS]),
+  select("🎮 游戏平台", ["DIRECT", ...ALL_REGIONS]),
   select("🎯 全球直连", ["DIRECT", SELECT, MANUAL]),
   select("🛑 广告拦截", ["REJECT", "DIRECT"]),
   ...REGIONS.map(({ name, filter }) => ({
@@ -42,14 +49,16 @@ const proxyGroups = [
     type: "select",
     "include-all": true,
     filter,
+    "exclude-filter": EXCLUDE,
   })),
   {
     name: OTHER,
     type: "select",
     "include-all": true,
     filter: `^(?!.*(${REGIONS.map((r) => r.filter.slice(1, -1)).join("|")})).*$`,
+    "exclude-filter": EXCLUDE,
   },
-  { name: MANUAL, type: "select", "include-all": true },
+  { name: MANUAL, type: "select", "include-all": true, "exclude-filter": EXCLUDE },
 ];
 
 const BM = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash";
@@ -64,7 +73,7 @@ const provider = (name, url, format = "yaml", behavior = "classical") => [
     interval: 86400,
     proxy: SELECT,
     url,
-    path: `./ruleset/${name}.yaml`,
+    path: `./ruleset/${name}.${format === "mrs" ? "mrs" : "yaml"}`,
   },
 ];
 
@@ -85,7 +94,7 @@ const ruleProviders = Object.fromEntries([
   provider("Game", `${BM}/Game/Game_No_Resolve.yaml`),
   provider("BanAD", `${ACL}/BanAD.list`, "text"),
   provider("BanProgramAD", `${ACL}/BanProgramAD.list`, "text"),
-  provider("ChinaDomain", "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt", "yaml", "domain"),
+  provider("ChinaDomain", "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs", "mrs", "domain"),
 ]);
 
 const rules = [
