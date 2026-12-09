@@ -24,11 +24,9 @@ const select = (name, proxies) => ({ name, type: "select", proxies });
 const proxyGroups = [
   select(SELECT, [...ALL_REGIONS, "DIRECT"]),
   select("💬 AI服务", [US, TW, SG, JP, KR, OTHER, MANUAL]),
-  select("🐯 老虎证券", ["DIRECT", SELECT, ...ALL_REGIONS]),
-  select("🐼 熊猫证券", ["DIRECT", SELECT, ...ALL_REGIONS]),
-  select("🐮 富途牛牛", ["DIRECT", SELECT, ...ALL_REGIONS]),
+  select("🐯🐼 老虎熊猫", ["DIRECT", SELECT, ...ALL_REGIONS]),
   select("📹 油管视频", [SELECT, ...ALL_REGIONS]),
-  select("🎥 奈飞视频", [SELECT, ...ALL_REGIONS]),
+  select("🎬 奈飞视频", [SELECT, ...ALL_REGIONS]),
   select("📺 哔哩哔哩", ["🎯 全球直连", HK, TW]),
   select("🌏 国内媒体", ["DIRECT", HK, TW, SG, JP, MANUAL]),
   select("🌍 国外媒体", [SELECT, ...ALL_REGIONS, "DIRECT"]),
@@ -56,7 +54,6 @@ const proxyGroups = [
 
 const BM = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash";
 const ACL = "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash";
-const TIGER = "https://raw.githubusercontent.com/proxyBug/tigertrade-moomoo-rules/main/rule/Clash";
 
 const provider = (name, url, format = "yaml", behavior = "classical") => [
   name,
@@ -73,9 +70,8 @@ const provider = (name, url, format = "yaml", behavior = "classical") => [
 
 const ruleProviders = Object.fromEntries([
   provider("AI", "https://cdn.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/clash/global.yaml"),
-  provider("TigerTrade", `${TIGER}/TigerTrade.yaml`),
+  provider("Tiger", "https://raw.githubusercontent.com/AwaitTheWind/tiger-rules/main/rules/clash.yaml"),
   provider("Panda", "https://raw.githubusercontent.com/AwaitTheWind/fafa-rules/main/rules/clash.yaml"),
-  provider("Moomoo", `${TIGER}/Moomoo.yaml`),
   provider("YouTube", `${BM}/YouTube/YouTube_No_Resolve.yaml`),
   provider("Netflix", `${BM}/Netflix/Netflix_Classical_No_Resolve.yaml`),
   provider("Bilibili", `${BM}/BiliBili/BiliBili_No_Resolve.yaml`),
@@ -105,11 +101,10 @@ const rules = [
   "RULE-SET,BanAD,🛑 广告拦截",
   "RULE-SET,BanProgramAD,🛑 广告拦截",
   "RULE-SET,AI,💬 AI服务",
-  "RULE-SET,TigerTrade,🐯 老虎证券",
-  "RULE-SET,Panda,🐼 熊猫证券",
-  "RULE-SET,Moomoo,🐮 富途牛牛",
+  "RULE-SET,Tiger,🐯🐼 老虎熊猫",
+  "RULE-SET,Panda,🐯🐼 老虎熊猫",
   "RULE-SET,YouTube,📹 油管视频",
-  "RULE-SET,Netflix,🎥 奈飞视频",
+  "RULE-SET,Netflix,🎬 奈飞视频",
   "RULE-SET,Bilibili,📺 哔哩哔哩",
   "RULE-SET,ChinaMedia,🌏 国内媒体",
   "RULE-SET,GlobalMedia,🌍 国外媒体",
