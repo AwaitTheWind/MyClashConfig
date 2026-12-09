@@ -52,11 +52,9 @@ https://raw.githubusercontent.com/AwaitTheWind/MyClashConfig/main/MyConfig.js
 |------|------|------|
 | 🚀 节点选择 | 总出口，未命中任何规则的流量 | 香港节点 |
 | 💬 AI服务 | ChatGPT、Claude、Gemini 等海外 AI（不含香港节点） | 美国节点 |
-| 🐯 老虎证券 | 老虎证券 | 直连 |
-| 🐼 熊猫证券 | 熊猫证券（自建规则） | 直连 |
-| 🐮 富途牛牛 | 富途 / Moomoo | 直连 |
+| 🐯🐼 老虎熊猫 | 老虎证券 + 熊猫证券（自建规则） | 直连 |
 | 📹 油管视频 | YouTube | 节点选择 |
-| 🎥 奈飞视频 | Netflix | 节点选择 |
+| 🎬 奈飞视频 | Netflix | 节点选择 |
 | 📺 哔哩哔哩 | B 站；看港澳台番剧时手动切到香港 / 台湾 | 全球直连 |
 | 🌏 国内媒体 | 国内视频、音乐平台 | 直连 |
 | 🌍 国外媒体 | 其他海外流媒体 | 节点选择 |
@@ -82,7 +80,7 @@ https://raw.githubusercontent.com/AwaitTheWind/MyClashConfig/main/MyConfig.js
 | [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules) | 海外 AI（`global.yaml`，不含国内 AI） |
 | [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | 国内域名直连 |
 | [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | 广告拦截 |
-| [proxyBug/tigertrade-moomoo-rules](https://github.com/proxyBug/tigertrade-moomoo-rules) | 老虎证券、富途 |
+| [AwaitTheWind/tiger-rules](https://github.com/AwaitTheWind/tiger-rules) | 老虎证券（自建） |
 | [AwaitTheWind/fafa-rules](https://github.com/AwaitTheWind/fafa-rules) | 熊猫证券（自建） |
 
 含 IP 规则的 blackmatrix7 规则集都使用 `_No_Resolve` 版本，避免匹配时提前做 DNS 解析。规则集每 24 小时自动更新，下载经过「🚀 节点选择」。
