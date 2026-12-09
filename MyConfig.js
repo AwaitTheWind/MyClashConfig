@@ -14,7 +14,7 @@ const SG = "🇸🇬 狮城节点";
 const JP = "🇯🇵 日本节点";
 const KR = "🇰🇷 韩国节点";
 const OTHER = "🌍 其他节点";
-const MANUAL = "🔘 手动切换";
+const MANUAL = "🌐 手动切换";
 const SELECT = "🚀 节点选择";
 
 const ALL_REGIONS = [HK, US, TW, SG, JP, KR, OTHER, MANUAL];
