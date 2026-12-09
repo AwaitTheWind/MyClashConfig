@@ -23,7 +23,7 @@ proxy-groups:
       - "🌍 其他节点"
       - "🚀 手动切换"
 
-  - name: "🐯🐼 老虎熊猫"
+  - name: "💹 老虎熊猫"
     type: select
     proxies:
       - "DIRECT"
@@ -381,8 +381,8 @@ rules:
   - RULE-SET,BanAD,🛑 广告拦截
   - RULE-SET,BanProgramAD,🛑 广告拦截
   - RULE-SET,AI,💬 AI服务
-  - RULE-SET,Tiger,🐯🐼 老虎熊猫
-  - RULE-SET,Panda,🐯🐼 老虎熊猫
+  - RULE-SET,Tiger,💹 老虎熊猫
+  - RULE-SET,Panda,💹 老虎熊猫
   - RULE-SET,YouTube,📹 油管视频
   - RULE-SET,Netflix,🎬 奈飞视频
   - RULE-SET,Bilibili,📺 哔哩哔哩
