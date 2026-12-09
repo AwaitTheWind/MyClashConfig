@@ -14,7 +14,7 @@ const SG = "🇸🇬 狮城节点";
 const JP = "🇯🇵 日本节点";
 const KR = "🇰🇷 韩国节点";
 const OTHER = "🌍 其他节点";
-const MANUAL = "🚀 手动切换";
+const MANUAL = "🔘 手动切换";
 const SELECT = "🚀 节点选择";
 
 const ALL_REGIONS = [HK, US, TW, SG, JP, KR, OTHER, MANUAL];
@@ -23,7 +23,7 @@ const select = (name, proxies) => ({ name, type: "select", proxies });
 
 const proxyGroups = [
   select(SELECT, [...ALL_REGIONS, "DIRECT"]),
-  select("💬 AI服务", [US, TW, SG, JP, KR, OTHER, MANUAL]),
+  select("🤖 AI服务", [US, TW, SG, JP, KR, OTHER, MANUAL]),
   select("💹 老虎熊猫", ["DIRECT", SELECT, ...ALL_REGIONS]),
   select("📹 油管视频", [SELECT, ...ALL_REGIONS]),
   select("🎬 奈飞视频", [SELECT, ...ALL_REGIONS]),
@@ -31,7 +31,7 @@ const proxyGroups = [
   select("🌏 国内媒体", ["DIRECT", HK, TW, SG, JP, MANUAL]),
   select("🌍 国外媒体", [SELECT, ...ALL_REGIONS, "DIRECT"]),
   select("📲 电报消息", [SELECT, ...ALL_REGIONS]),
-  select("📢 谷歌服务", [SELECT, ...ALL_REGIONS]),
+  select("🇬 谷歌服务", [SELECT, ...ALL_REGIONS]),
   select("🍎 苹果服务", ["DIRECT", SELECT, ...ALL_REGIONS]),
   select("Ⓜ️ 微软服务", ["DIRECT", SELECT, ...ALL_REGIONS]),
   select("🎮 游戏平台", ["DIRECT", SELECT, ...ALL_REGIONS]),
@@ -100,7 +100,7 @@ const rules = [
   "IP-CIDR6,fe80::/10,DIRECT,no-resolve",
   "RULE-SET,BanAD,🛑 广告拦截",
   "RULE-SET,BanProgramAD,🛑 广告拦截",
-  "RULE-SET,AI,💬 AI服务",
+  "RULE-SET,AI,🤖 AI服务",
   "RULE-SET,Tiger,💹 老虎熊猫",
   "RULE-SET,Panda,💹 老虎熊猫",
   "RULE-SET,YouTube,📹 油管视频",
@@ -109,7 +109,7 @@ const rules = [
   "RULE-SET,ChinaMedia,🌏 国内媒体",
   "RULE-SET,GlobalMedia,🌍 国外媒体",
   "RULE-SET,Telegram,📲 电报消息",
-  "RULE-SET,Google,📢 谷歌服务",
+  "RULE-SET,Google,🇬 谷歌服务",
   "RULE-SET,Apple,🍎 苹果服务",
   "RULE-SET,Microsoft,Ⓜ️ 微软服务",
   "RULE-SET,OneDrive,Ⓜ️ 微软服务",
