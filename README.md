@@ -51,7 +51,7 @@ https://raw.githubusercontent.com/AwaitTheWind/MyClashConfig/main/MyConfig.js
 | 代理组 | 用途 | 默认 |
 |------|------|------|
 | 🚀 节点选择 | 总出口，未命中任何规则的流量 | 香港节点 |
-| 💬 AI服务 | ChatGPT、Claude、Gemini 等海外 AI（不含香港节点） | 美国节点 |
+| 🤖 AI服务 | ChatGPT、Claude、Gemini 等海外 AI（不含香港节点） | 美国节点 |
 | 💹 老虎熊猫 | 老虎证券 + 熊猫证券（自建规则） | 直连 |
 | 📹 油管视频 | YouTube | 节点选择 |
 | 🎬 奈飞视频 | Netflix | 节点选择 |
@@ -59,18 +59,18 @@ https://raw.githubusercontent.com/AwaitTheWind/MyClashConfig/main/MyConfig.js
 | 🌏 国内媒体 | 国内视频、音乐平台 | 直连 |
 | 🌍 国外媒体 | 其他海外流媒体 | 节点选择 |
 | 📲 电报消息 | Telegram | 节点选择 |
-| 📢 谷歌服务 | Google | 节点选择 |
+| 🇬 谷歌服务 | Google | 节点选择 |
 | 🍎 苹果服务 | Apple | 直连 |
 | Ⓜ️ 微软服务 | Microsoft、OneDrive | 直连 |
 | 🎮 游戏平台 | 游戏平台 | 直连 |
 | 🎯 全球直连 | 国内网站 | 直连 |
 | 🛑 广告拦截 | 广告和应用内广告 | 拦截 |
 | 地区组 | 香港、美国、台湾、狮城、日本、韩国、其他，按节点名称自动归类 | — |
-| 🚀 手动切换 | 订阅里的全部节点 | — |
+| 🔘 手动切换 | 订阅里的全部节点 | — |
 
 局域网和本机地址（`192.168.x.x`、`10.x.x.x`、`.local` 等）在规则最前面直接走直连，不经过任何代理组。
 
-用 ChatGPT、Claude、Gemini 时，建议把「📢 谷歌服务」切到和「💬 AI服务」同一地区。Google 登录、人机验证和 Gemini 的部分页面资源走的是谷歌服务组，地区不一致容易出现「地区不支持」或反复验证。
+用 ChatGPT、Claude、Gemini 时，建议把「🇬 谷歌服务」切到和「🤖 AI服务」同一地区。Google 登录、人机验证和 Gemini 的部分页面资源走的是谷歌服务组，地区不一致容易出现「地区不支持」或反复验证。
 
 ## 规则来源
 
