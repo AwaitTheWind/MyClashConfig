@@ -52,7 +52,7 @@ https://raw.githubusercontent.com/AwaitTheWind/MyClashConfig/main/MyConfig.js
 |------|------|------|
 | 🚀 节点选择 | 总出口，未命中任何规则的流量 | 香港节点 |
 | 💬 AI服务 | ChatGPT、Claude、Gemini 等海外 AI（不含香港节点） | 美国节点 |
-| 🐯🐼 老虎熊猫 | 老虎证券 + 熊猫证券（自建规则） | 直连 |
+| 💹 老虎熊猫 | 老虎证券 + 熊猫证券（自建规则） | 直连 |
 | 📹 油管视频 | YouTube | 节点选择 |
 | 🎬 奈飞视频 | Netflix | 节点选择 |
 | 📺 哔哩哔哩 | B 站；看港澳台番剧时手动切到香港 / 台湾 | 全球直连 |
