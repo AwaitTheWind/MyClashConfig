@@ -23,35 +23,7 @@ proxy-groups:
       - "🌍 其他节点"
       - "🚀 手动切换"
 
-  - name: "🐯 老虎证券"
-    type: select
-    proxies:
-      - "DIRECT"
-      - "🚀 节点选择"
-      - "🇭🇰 香港节点"
-      - "🇺🇸 美国节点"
-      - "🇹🇼 台湾节点"
-      - "🇸🇬 狮城节点"
-      - "🇯🇵 日本节点"
-      - "🇰🇷 韩国节点"
-      - "🌍 其他节点"
-      - "🚀 手动切换"
-
-  - name: "🐼 熊猫证券"
-    type: select
-    proxies:
-      - "DIRECT"
-      - "🚀 节点选择"
-      - "🇭🇰 香港节点"
-      - "🇺🇸 美国节点"
-      - "🇹🇼 台湾节点"
-      - "🇸🇬 狮城节点"
-      - "🇯🇵 日本节点"
-      - "🇰🇷 韩国节点"
-      - "🌍 其他节点"
-      - "🚀 手动切换"
-
-  - name: "🐮 富途牛牛"
+  - name: "🐯🐼 老虎熊猫"
     type: select
     proxies:
       - "DIRECT"
@@ -78,7 +50,7 @@ proxy-groups:
       - "🌍 其他节点"
       - "🚀 手动切换"
 
-  - name: "🎥 奈飞视频"
+  - name: "🎬 奈飞视频"
     type: select
     proxies:
       - "🚀 节点选择"
@@ -252,14 +224,14 @@ rule-providers:
     url: "https://cdn.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/clash/global.yaml"
     path: ./ruleset/AI.yaml
 
-  TigerTrade:
+  Tiger:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     proxy: "🚀 节点选择"
-    url: "https://raw.githubusercontent.com/proxyBug/tigertrade-moomoo-rules/main/rule/Clash/TigerTrade.yaml"
-    path: ./ruleset/TigerTrade.yaml
+    url: "https://raw.githubusercontent.com/AwaitTheWind/tiger-rules/main/rules/clash.yaml"
+    path: ./ruleset/Tiger.yaml
 
   Panda:
     type: http
@@ -269,15 +241,6 @@ rule-providers:
     proxy: "🚀 节点选择"
     url: "https://raw.githubusercontent.com/AwaitTheWind/fafa-rules/main/rules/clash.yaml"
     path: ./ruleset/Panda.yaml
-
-  Moomoo:
-    type: http
-    behavior: classical
-    format: yaml
-    interval: 86400
-    proxy: "🚀 节点选择"
-    url: "https://raw.githubusercontent.com/proxyBug/tigertrade-moomoo-rules/main/rule/Clash/Moomoo.yaml"
-    path: ./ruleset/Moomoo.yaml
 
   YouTube:
     type: http
@@ -418,11 +381,10 @@ rules:
   - RULE-SET,BanAD,🛑 广告拦截
   - RULE-SET,BanProgramAD,🛑 广告拦截
   - RULE-SET,AI,💬 AI服务
-  - RULE-SET,TigerTrade,🐯 老虎证券
-  - RULE-SET,Panda,🐼 熊猫证券
-  - RULE-SET,Moomoo,🐮 富途牛牛
+  - RULE-SET,Tiger,🐯🐼 老虎熊猫
+  - RULE-SET,Panda,🐯🐼 老虎熊猫
   - RULE-SET,YouTube,📹 油管视频
-  - RULE-SET,Netflix,🎥 奈飞视频
+  - RULE-SET,Netflix,🎬 奈飞视频
   - RULE-SET,Bilibili,📺 哔哩哔哩
   - RULE-SET,ChinaMedia,🌏 国内媒体
   - RULE-SET,GlobalMedia,🌍 国外媒体
