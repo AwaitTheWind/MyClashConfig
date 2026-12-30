@@ -10,8 +10,9 @@
 |------|------|
 | `MyConfig.js` | JavaScript 覆写脚本（推荐） |
 | `MyConfig.yaml` | 同样内容的 YAML 版，适合不支持脚本的场景 |
+| `MyConfig-OpenClash.conf` | 同样内容的 OpenClash 覆写模块，用于路由器 |
 
-两个文件生成的代理组、规则集和规则完全一致，改动时两边要同步。
+三个文件的代理组、规则集和规则一致，改动时要一起同步。
 
 JS 脚本的 Raw 地址，用于链接导入：
 
@@ -45,6 +46,29 @@ https://raw.githubusercontent.com/AwaitTheWind/MyClashConfig/main/MyConfig.js
 - 单个订阅自己的扩展覆写、扩展脚本要留空，它们在全局脚本之后执行，会改掉结果。
 - 订阅里「编辑规则」「编辑代理组」的修改会被脚本整段替换；「编辑节点」不受影响。
 - 不建议用「全局扩展覆写（Merge）」加载 YAML 版：Merge 会把订阅自带的规则集合并保留下来，而不是整段替换。
+
+### OpenClash
+
+需要 OpenClash **0.47.086** 及以上版本、Meta 内核。
+
+1. 「运行状态」页顶部点「覆写模块」，再点「添加新模块」，选「订阅链接」。
+2. 模块名称填 `MyConfig`，配置文件选全部（`all`）或你的订阅，类型选 `http`，订阅地址填：
+
+```text
+https://raw.githubusercontent.com/AwaitTheWind/MyClashConfig/main/MyConfig-OpenClash.conf
+```
+
+3. 新模块默认是关闭的，打开它的开关，然后重启 OpenClash。
+4. 更新：点模块的「刷新」，或设置「更新时间」定时拉取。两种方式都要重启 OpenClash 才生效。
+
+路由器连不上 GitHub 时，可以选「本地模块」，直接上传这个文件。
+
+注意：
+
+- 「覆写设置 → 规则设置」里的自定义规则会被模块整段替换，要加规则请直接改模块文件。
+- 开启「绕过中国大陆」后，国内 IP 的流量不经过内核。券商域名已在模块的 `CHINA_IP_ROUTE_PASS` 里排除；在 tiger-rules / fafa-rules 新增其他主域名时，这里也要补上。
+- 同样因为「绕过中国大陆」，「📺 哔哩哔哩」「🌏 国内媒体」切到港澳台等节点可能不生效，需要切换时请关闭该选项。
+- 订阅自带的规则集会保留但不会被使用，不影响分流。
 
 ## 代理组说明
 
