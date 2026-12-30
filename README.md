@@ -52,7 +52,7 @@ https://raw.githubusercontent.com/AwaitTheWind/MyClashConfig/main/MyConfig.js
 需要 OpenClash **0.47.086** 及以上版本、Meta 内核。
 
 1. 「运行状态」页顶部点「覆写模块」，再点「添加新模块」，选「订阅链接」。
-2. 模块名称填 `MyConfig`，配置文件选全部（`all`）或你的订阅，类型选 `http`，订阅地址填：
+2. 模块名称填 `MyConfig`，配置文件选「添加到所有配置文件」或你的订阅，类型选 `http`，订阅地址填：
 
 ```text
 https://raw.githubusercontent.com/AwaitTheWind/MyClashConfig/main/MyConfig-OpenClash.conf
@@ -66,7 +66,7 @@ https://raw.githubusercontent.com/AwaitTheWind/MyClashConfig/main/MyConfig-OpenC
 注意：
 
 - 「覆写设置 → 规则设置」里的自定义规则会被模块整段替换，要加规则请直接改模块文件。
-- 开启「绕过中国大陆」后，国内 IP 的流量不经过内核。券商域名已在模块的 `CHINA_IP_ROUTE_PASS` 里排除；在 tiger-rules / fafa-rules 新增其他主域名时，这里也要补上。
+- 「插件设置 → 流量控制 → 实验性：绕过指定区域 IP」设为「绕过中国大陆」时，国内 IP 的流量不经过内核。券商域名已在模块的 `CHINA_IP_ROUTE_PASS` 里排除；在 tiger-rules / fafa-rules 新增其他主域名时，这里也要补上。「本地 DNS 劫持」选「使用防火墙转发」时这项排除不生效，请用「使用 Dnsmasq 转发」。
 - 同样因为「绕过中国大陆」，「📺 哔哩哔哩」「🌏 国内媒体」切到港澳台等节点可能不生效，需要切换时请关闭该选项。
 - 订阅自带的规则集会保留但不会被使用，不影响分流。
 
